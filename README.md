@@ -53,6 +53,7 @@ presets. Once you move one of the preset's knobs, the menu shows the preset name
 | AD Tight | 5 ms | 250 ms | 200 ms | 50 ms | Short descriptions in busy scenes; the programme recovers quickly |
 | Slow Recovery | 20 ms | 1.2 s | 500 ms | 250 ms | The programme swells back slowly after each description; suits music beds |
 | Zero Latency | 3 ms | 500 ms | 500 ms | 0 ms | Live or monitoring use where you can't add latency |
+| Kyle's Smooth Ducking | 250 ms | 570 ms | 500 ms | 242 ms | The slowest, smoothest fade down, starting just before the describer speaks |
 
 ## How the lookahead works
 

@@ -32,6 +32,7 @@ inline constexpr FactoryPreset kFactoryPresets[] =
     { "AD Tight",                 5.0f,  250.0f, 200.0f,   50.0f },
     { "Slow Recovery",           20.0f, 1200.0f, 500.0f,  250.0f },
     { "Zero Latency",             3.0f,  500.0f, 500.0f,    0.0f },
+    { "Kyle's Smooth Ducking",  250.0f,  570.0f, 500.0f,  242.0f },
 };
 
 inline constexpr int kNumFactoryPresets = (int) (sizeof (kFactoryPresets) / sizeof (kFactoryPresets[0]));
