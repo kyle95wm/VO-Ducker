@@ -76,7 +76,8 @@ compensated.
    ducked (for example, music and effects but not dialogue).
 2. Send the AD narration track to VODucker's **sidechain input**. How you do this depends on your DAW.
 3. Play a description. Lower **Threshold** until the meter shows the amount of ducking you want
-   while the describer speaks.
+   while the describer speaks. The bar follows the ducking; the number under it holds the most
+   ducking so far. Click the meter to reset it.
 4. Set **Lookahead** so the programme has finished dipping by the first word, then adjust
    **Attack**, **Hold** and **Release** to taste.
 

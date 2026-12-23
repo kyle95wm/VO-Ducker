@@ -180,6 +180,8 @@ public:
         }
 
         meterReductionDb.store (blockMax, std::memory_order_relaxed);
+        if (blockMax > maxReductionDb.load (std::memory_order_relaxed))
+            maxReductionDb.store (blockMax, std::memory_order_relaxed);
     }
 
     // Bypass path: keep the same latency so bypassing does not shift timing.
@@ -201,6 +203,10 @@ public:
     }
 
     float getCurrentReductionDb() const noexcept { return meterReductionDb.load (std::memory_order_relaxed); }
+
+    // The most gain reduction since the last resetMaxReduction(). Safe from any thread.
+    float getMaxReductionDb() const noexcept { return maxReductionDb.load (std::memory_order_relaxed); }
+    void resetMaxReduction() noexcept { maxReductionDb.store (0.0f, std::memory_order_relaxed); }
 
 private:
     static bool differs (float a, float b) noexcept { return std::abs (a - b) > 0.0f; }
@@ -267,6 +273,7 @@ private:
     float fadeStep = 0.001f;
 
     std::atomic<float> meterReductionDb { 0.0f };
+    std::atomic<float> maxReductionDb { 0.0f };   // held until reset
 };
 
 } // namespace voducker

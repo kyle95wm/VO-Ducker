@@ -58,6 +58,8 @@ public:
     void setStateInformation (const void* data, int sizeInBytes) override;
 
     float getCurrentReductionDb() const noexcept { return engine.getCurrentReductionDb(); }
+    float getMaxReductionDb() const noexcept { return engine.getMaxReductionDb(); }
+    void resetMaxReduction() noexcept { engine.resetMaxReduction(); }
     bool isSidechainConnected() const noexcept { return sidechainActive.load(); }
 
     juce::AudioProcessorValueTreeState apvts;

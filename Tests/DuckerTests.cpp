@@ -176,6 +176,33 @@ static void testBypassFadesCleanly()
     CHECK (maxStep < 0.001f, "bypass switch should not click (max step %.5f)", maxStep);
 }
 
+static void testMaxReductionHolds()
+{
+    DuckerEngine e;
+    e.prepare (48000.0, 1);
+    DuckerParams p; p.thresholdDb = -40.0f; p.attackMs = 1.0f; p.releaseMs = 20.0f;
+    p.holdMs = 0.0f; p.lookaheadMs = 0.0f;
+    e.setParams (p, true);
+
+    const std::vector<float> main (48000, 1.0f), loud (48000, 1.0f), quiet (48000, 0.0f);
+    run (e, main, loud);
+    const float held = e.getMaxReductionDb();
+    CHECK (near (held, 30.0f, 0.1f), "expected 30 dB held, got %.2f", held);
+
+    run (e, main, quiet);
+    CHECK (e.getCurrentReductionDb() < 0.05f, "the live meter should fall back");
+    CHECK (near (e.getMaxReductionDb(), held, 0.0f), "the maximum should hold until reset");
+
+    e.resetMaxReduction();
+    CHECK (near (e.getMaxReductionDb(), 0.0f, 0.0f), "reset should clear the maximum");
+
+    e.setBypassed (true);
+    run (e, main, quiet);          // let the bypass fade finish
+    e.resetMaxReduction();
+    run (e, main, loud);
+    CHECK (near (e.getMaxReductionDb(), 0.0f, 0.0f), "nothing should be held while bypassed");
+}
+
 static void testMaxLookahead()
 {
     for (double fs : { 44100.0, 48000.0, 192000.0 })
@@ -239,6 +266,7 @@ int main()
     testDeepReduction();
     testBypassKeepsLatency();
     testBypassFadesCleanly();
+    testMaxReductionHolds();
 
     if (failures == 0)
         std::printf ("All DuckerEngine tests passed.\n");
