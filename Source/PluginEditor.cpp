@@ -14,8 +14,10 @@ namespace Colours_
 }
 
 // ---------------------------------------------------------------------------
-void ReductionMeter::setReductionDb (float db)
+void ReductionMeter::setReductionDb (float db, float newMaxDb)
 {
+    maxDb = newMaxDb;
+
     // Fast attack, smooth visual fall-off.
     currentDb = db > currentDb ? db : currentDb + (db - currentDb) * 0.35f;
 
@@ -65,7 +67,7 @@ void ReductionMeter::paint (juce::Graphics& g)
 
     g.setColour (Colours_::text);
     g.setFont (juce::FontOptions (11.0f));
-    g.drawText (currentDb < 0.05f ? juce::String ("0.0") : "-" + juce::String (currentDb, 1), label, juce::Justification::centred);
+    g.drawText (maxDb < 0.05f ? juce::String ("0.0") : "-" + juce::String (maxDb, 1), label, juce::Justification::centred);
 }
 
 // ---------------------------------------------------------------------------
@@ -91,6 +93,7 @@ VODuckerEditor::VODuckerEditor (VODuckerProcessor& p)
     setupKnob (hold,      ParamIDs::hold,      "Hold");
     setupKnob (lookahead, ParamIDs::lookahead, "Lookahead");
 
+    meter.onReset = [this] { proc.resetMaxReduction(); };
     addAndMakeVisible (meter);
 
     // Internal bypass parameter: automatable, independent of the DAW's own bypass switch.
@@ -224,7 +227,7 @@ void VODuckerEditor::resized()
 
 void VODuckerEditor::timerCallback()
 {
-    meter.setReductionDb (proc.getCurrentReductionDb());
+    meter.setReductionDb (proc.getCurrentReductionDb(), proc.getMaxReductionDb());
 
     const double sr = proc.getSampleRate() > 0 ? proc.getSampleRate() : 44100.0;
     const double latencyMs = 1000.0 * proc.getLatencySamples() / sr;

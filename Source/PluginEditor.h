@@ -5,15 +5,20 @@
 #include "BrandLookAndFeel.h"
 #include "UpdateFooter.h"
 
+// The bar shows the gain reduction right now, the number the most so far. Click to reset it.
 class ReductionMeter : public juce::Component
 {
 public:
-    void setReductionDb (float db);
+    std::function<void()> onReset;
+
+    void setReductionDb (float db, float newMaxDb);
     void paint (juce::Graphics&) override;
+    void mouseDown (const juce::MouseEvent&) override { if (onReset) onReset(); }
 
 private:
     float currentDb = 0.0f;
     float peakDb = 0.0f;
+    float maxDb = 0.0f;
     int peakHoldFrames = 0;
 };
 
